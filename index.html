@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="pt-BR" href="https://ppprismaaa.github.io/curriculo/">
+<link rel="alternate" hreflang="en" href="https://ppprismaaa.github.io/curriculo/en.html">
+<link rel="alternate" hreflang="es" href="https://ppprismaaa.github.io/curriculo/es.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://ppprismaaa.github.io/curriculo/zh.html">
 <title>Raian Oliveira – Produção cultural, cinema e tradução</title>
 <meta name="description" content="Currículo de Raian Oliveira, produtor executivo e fundador da PRISMA, no Recife. Trajetória, produção cultural, cinema, tradução, publicações e formação.">
 <link rel="canonical" href="https://ppprismaaa.github.io/curriculo/">
@@ -88,11 +92,23 @@ mark.ativo{background:#ffbe59}
 #topo:hover{background:var(--head)}
 @media print{#topo{display:none}}
 
+.idioma{display:flex;align-items:center;margin-left:auto;color:var(--link);gap:4px;font-weight:bold}
+.idioma select{color:inherit;cursor:pointer;padding:7px 1px;border:none;background:var(--paper);max-width:100%}
+.idioma:focus-within{outline:2px solid var(--link)}
+header form{min-width:0;flex-shrink:1}
+header .end{margin-left:0}
+.brand{flex-shrink:0}
+html[lang=zh-Hans] article{line-height:1.85}
+html[lang=zh-Hans] h1,html[lang=zh-Hans] h2{font-family:Georgia,"Songti SC",serif}
+@media(max-width:1000px){header .end{display:none}header{gap:12px}form{margin-left:0}}
+@media(max-width:660px){header{gap:8px}header form{flex-basis:100%}.brand{font-size:21px}.brand small{font-size:12px}.idioma select{font-size:16px}}
+@media(max-width:385px){.brand svg{display:none}.idioma svg{width:16px}header{gap:5px}.brand{font-size:19px}}
+@media print{.idioma{display:none}}
 </style>
 <header id="inicio"><button aria-label="Alternar índice" aria-controls="indice" id="toggle">☰</button>
 <a class="brand" href="#inicio"><svg width="49" height="49" viewBox="0 0 50 50" aria-hidden="true"><defs><radialGradient id="g" cx=".35" cy=".28" r=".74"><stop stop-color="white"/><stop offset="1" stop-color="#a2a9b1"/></radialGradient></defs><circle cx="25" cy="25" r="24" fill="url(#g)"/><g stroke="#85898e" fill="none" stroke-width=".65"><ellipse cx="25" cy="25" rx="15" ry="24"/><path d="M4 13Q25 22 46 13M4 37Q25 28 46 37M25 1V49M1 25H49"/></g><text x="6" y="34" fill="#202122" font-family="Georgia" font-size="26">RO</text></svg><span>Currículo<small>Produção cultural</small></span></a>
 <form role="search"><svg width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5.5"/><path d="M11 11l6 6"/></svg><input aria-label="Pesquisar no currículo" id="pesquisa" placeholder="Pesquisar no currículo" type="search" required><output aria-live="polite"></output><button>Pesquisar</button></form>
-<a class="end" href="#referencias">Referências</a></header>
+<label class="idioma"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h13M8 2v3M4 8q2 5 8 8M13 5Q11 14 2 18M12 22l5-13 5 13M14 18h6"/></svg><select id="language" aria-label="Idioma"><option lang="pt-BR" value="index.html" selected>Português</option><option lang="en" value="en.html">English</option><option lang="es" value="es.html">Español</option><option lang="zh-Hans" value="zh.html">中文</option></select></label><a class="end" href="#referencias">Referências</a></header>
 <main><nav id="indice" aria-label="Índice"><strong>Conteúdo</strong><a href="#inicio" class="current">Início</a><a href="#trajetoria">Trajetória</a><a href="#prisma">PRISMA</a><a href="#producao">Produção cultural</a><a href="#cinema">Cinema e tradução</a><a href="#escrita">Escrita e publicações</a><a href="#formacao">Formação e idiomas</a><a href="#creditos">Créditos por ano</a><a href="#referencias">Referências</a><a href="#links">Ligações externas</a></nav>
 <article>
 <h1>Raian Oliveira</h1>
@@ -254,6 +270,10 @@ mark.ativo{background:#ffbe59}
 </article><aside><strong>Aparência</strong><span>Texto</span><label><input type="radio" name="size" value="14"> Pequeno</label><label><input type="radio" name="size" checked value="16"> Padrão</label><label><input type="radio" name="size" value="18"> Grande</label><span>Cor</span><label><input type="radio" name="theme" value="light" checked> Claro</label><label><input type="radio" name="theme" value="dark"> Escuro</label></aside></main>
 <a href="#inicio" aria-label="Voltar ao início" title="Voltar ao início" id="topo" hidden>↑</a><footer>Currículo pessoal de Raian Oliveira · Dezembro de 2026<br>Esta página independente é inspirada no formato da Wikipédia e não tem vínculo com a Fundação Wikimedia.</footer>
 <script>
+const languages=document.getElementById('language');
+addEventListener('pageshow',()=>{languages.value=languages.querySelector('[selected]').value});
+languages.onchange=()=>{location.href=languages.value+location.hash};
+
 const $=s=>document.querySelector(s);
 const root=document.documentElement, main=$('main'), article=$('article');
 const toggle=$('#toggle'), small=matchMedia('(max-width:920px)');
